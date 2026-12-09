@@ -46,4 +46,13 @@ create_table_descriptive_stats <- function(data) {
 
 create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
+#Plot of counts
+```{r}
+cv_risk |> 
+  dplyr::select(where(is.logical)) |> 
+  tidyr::pivot_longer(everything()) |> 
+  ggplot(aes(x = value)) + 
+  geom_bar() +
+  facet_wrap(vars (name))
+```
 
