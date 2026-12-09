@@ -24,8 +24,8 @@ create_plot_counts <- function(data) {
     ggplot2::facet_wrap(ggplot2::vars(name))
 }
 
-' Fit the model to the data and get the results.
-#'
+" Fit the model to the data and get the results.
+#"
 #' @param data The data to fit.
 #' @param model The formula.
 #'
