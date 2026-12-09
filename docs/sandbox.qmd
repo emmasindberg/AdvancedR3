@@ -87,3 +87,17 @@ subsetted_data <- data |>
 transformed_data <- subsetted_data |>
   dplyr::mutate(dplyr::across(where(is.numeric), \(x) as.vector(scale(x))))
 ```
+
+```{r}
+fitted_model <- glm(
+  formula = model,
+  data = transformed_data,
+  family = binomial(link = logit)
+)
+
+fitted_model |>
+  broom::tidy(expontentiate = T) |>
+  dplyr::mutate(
+    model = deparse(model, width.cutoff = 200), .before = everything()
+  )
+```
