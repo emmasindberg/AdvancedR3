@@ -36,7 +36,27 @@ tar_read(plot_counts)
 #| tbl-cap: "Results of the logistical regression"
 
 tar_read(model_results) |>
-  knitr::kable() |>
   filter(str_detect(predictor, term)) |>
   select(-term, -statistic, -p.value)
 ```
+```{r}
+tar_read(model_results) |>
+round_numeric_columns(2) |>
+  dplyr::mutate(
+    adjustments = map_chr(model, \(model) {
+      word(model, start = 5:20) |>
+        str_subset("\\+", negate = TRUE) |>
+        str_c(collapse = ", ")
+    }),
+    estimate_se = glue::glue("{estimate} ({std.error})"),
+    .after = model
+  ) |>
+  filter(predictor == term) |>
+  select(-term, -statistic, -p.value, -estimate, -std.error, -model) |>
+  rename(
+    `Estimate (SE)` = estimate_se,
+    Outcome = outcome,
+    Predictor = predictor
+  )
+```
+
