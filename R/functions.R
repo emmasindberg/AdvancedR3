@@ -90,7 +90,7 @@ create_plot_model_results <- function(results) {
       stringr::str_count(model, "\\w+") > 3 ~ "Adjusted",
       .default = "Unadjusted"
     )) |>
-    ggplot2::ggplot(aes(
+    ggplot2::ggplot(ggplot2::aes(
       y = predictor,
       x = estimate,
       xmin = estimate - std.error,
@@ -99,5 +99,5 @@ create_plot_model_results <- function(results) {
     )) +
     ggplot2::geom_pointrange(position = ggplot2::position_dodge(width = 0.2)) +
     ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
-    ggplot2::facet_grid(cols = vars(outcome))
+    ggplot2::facet_grid(cols = ggplot2::vars(outcome))
 }
