@@ -150,5 +150,15 @@ fit_all_models <- function(data) {
 }
 ```
 
+## Extracting info from the formula 
+```{r}
+tar_read(model_results) |> 
+  dplyr::mutate(
+    outcome = stringr::word(model, 1), 
+    predicter = stringr::word(model, 3),
+    .before = tidyselect::everything()
+  )
+```
+
 
 
