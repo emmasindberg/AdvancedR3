@@ -72,7 +72,7 @@ fit_all_models <- function(data) {
     purrr::list_rbind() |>
     dplyr::mutate(
       outcome = stringr::word(model, 1),
-      predicter = stringr::word(model, 3),
+      predictor = stringr::word(model, 3),
       .before = tidyselect::everything()
     )
 }
